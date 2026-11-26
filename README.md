@@ -262,25 +262,27 @@ internal_ip_address_public_vm = "192.168.10.29"
 ```
 
 Виртуальные машины
-![](pic/vm_yc.jpg)
 
+<img width="1357" height="286" alt="image" src="https://github.com/user-attachments/assets/b263d11f-5640-4f47-8c06-5d019654b050" />
 
 Подсети
-![](pic/subnet.jpg)
+
+<img width="980" height="272" alt="image" src="https://github.com/user-attachments/assets/c5f5a1cd-2344-4cb3-a85d-3068f5ef5d4d" />
 
 
 Таблицы маршрутизации
-![](pic/route_table.jpg)
+
+<img width="955" height="217" alt="image" src="https://github.com/user-attachments/assets/e4dac8c5-4b79-4b47-b0f9-2db2dac0926f" />
 
 
 Проверка интернета с public
 
-![](pic/public.jpg)
-
+<img width="657" height="277" alt="image" src="https://github.com/user-attachments/assets/9fc902d3-be04-450b-954c-184b09fbb9f1" />
 
 Проверка интернета с private
 
-![](pic/private.jpg)
+<img width="591" height="207" alt="image" src="https://github.com/user-attachments/assets/e37dce6a-eef6-4e4d-9881-055eea2addf9" />
+
 
 ```bash
 root@server1:~/terraform# terraform destroy -auto-approve
@@ -293,34 +295,3 @@ yandex_vpc_network.network-1: Destruction complete after 1s
 
 Destroy complete! Resources: 7 destroyed.
 ```
-
-
----
-### Задание 2. AWS* (задание со звёздочкой)
-
-Это необязательное задание. Его выполнение не влияет на получение зачёта по домашней работе.
-
-**Что нужно сделать**
-
-1. Создать пустую VPC с подсетью 10.10.0.0/16.
-2. Публичная подсеть.
-
- - Создать в VPC subnet с названием public, сетью 10.10.1.0/24.
- - Разрешить в этой subnet присвоение public IP по-умолчанию.
- - Создать Internet gateway.
- - Добавить в таблицу маршрутизации маршрут, направляющий весь исходящий трафик в Internet gateway.
- - Создать security group с разрешающими правилами на SSH и ICMP. Привязать эту security group на все, создаваемые в этом ДЗ, виртуалки.
- - Создать в этой подсети виртуалку и убедиться, что инстанс имеет публичный IP. Подключиться к ней, убедиться, что есть доступ к интернету.
- - Добавить NAT gateway в public subnet.
-3. Приватная подсеть.
- - Создать в VPC subnet с названием private, сетью 10.10.2.0/24.
- - Создать отдельную таблицу маршрутизации и привязать её к private подсети.
- - Добавить Route, направляющий весь исходящий трафик private сети в NAT.
- - Создать виртуалку в приватной сети.
- - Подключиться к ней по SSH по приватному IP через виртуалку, созданную ранее в публичной подсети, и убедиться, что с виртуалки есть выход в интернет.
-
-Resource Terraform:
-
-1. [VPC](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/vpc).
-1. [Subnet](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/subnet).
-1. [Internet Gateway](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/internet_gateway).
