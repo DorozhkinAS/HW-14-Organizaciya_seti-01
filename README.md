@@ -33,7 +33,7 @@ Resource Terraform для Yandex Cloud:
 
 #### Решение
 
-- [Terraform](https://github.com/Valdem88/dev-17_kuber-homeworks-clopro-15.1-yakovlev_vs/tree/main/terraform) 
+- [Terraform](https://github.com/DorozhkinAS/HW-14-Organizaciya_seti-01/tree/main/terraform) 
 
 
 ```bash
